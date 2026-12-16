@@ -183,7 +183,7 @@ app.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,g=f.
  who({n:r.n,t:r.t});adopt(r.s);sy="sv";location.hash="all"});
 const VIEWS={flags,words,review,me,teacher};
 const draw=()=>{document.documentElement.lang=S.l?"uz":"ru";cur?topic():view.startsWith("test")?test():view=="p"?pars():VIEWS[view]?VIEWS[view]():L?home():menu()};
-const route=()=>{const h=location.hash.slice(1);cur=T.find(t=>t.id==h);const m=h.match(/^(l|test-|p-)(\d+)$/);L=cur?cur.L:m&&LESSONS.find(l=>l.id==m[2]);view=VIEWS[h]&&(API||h!="me"&&h!="teacher")?h:L&&m&&m[1]=="test-"?"test":L&&L.p&&m&&m[1]=="p-"?"p":"";sel=0;hid.clear();if(cur)start(cur);else if(view=="p")pstart();else if(view=="review"){run={list:shuf(due()),i:0,pick:null};ord()}else run={pick:null};draw();if(view=="teacher"&&!TL&&tkey())load(tkey());scrollTo(0,0)};
+const route=()=>{const h=location.hash.slice(1);if(API&&!W&&h!="me"&&h!="teacher"){location.hash="me";return}cur=T.find(t=>t.id==h);const m=h.match(/^(l|test-|p-)(\d+)$/);L=cur?cur.L:m&&LESSONS.find(l=>l.id==m[2]);view=VIEWS[h]&&(API||h!="me"&&h!="teacher")?h:L&&m&&m[1]=="test-"?"test":L&&L.p&&m&&m[1]=="p-"?"p":"";sel=0;hid.clear();if(cur)start(cur);else if(view=="p")pstart();else if(view=="review"){run={list:shuf(due()),i:0,pick:null};ord()}else run={pick:null};draw();if(view=="teacher"&&!TL&&tkey())load(tkey());scrollTo(0,0)};
 const refocus=s=>{const e=$(s);e&&e.focus({preventScroll:true})};
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.w)open(d.w);
