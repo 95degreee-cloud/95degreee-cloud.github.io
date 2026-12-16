@@ -164,7 +164,7 @@ const lab=id=>{const p=id.match(/^(\d+)p(\d+)w(\d+)$/);if(p){const w=LESSONS.fin
 // разбор: run = {ps: номера предложений, i, w: слово, st: 0 вид / 1 признак / 2 пояснение / 3 конец, no: неверные, er: были ошибки}
 const pstart=ps=>{const a=L.p.map((_,i)=>i),b=a.filter(i=>!S.p[L.id+"p"+i]);run={ps:ps||(b.length?b:a),i:0,bad:[]};pnext()},pnext=()=>Object.assign(run,{w:0,st:0,no:[],er:0});
 function pars(){const s=L.p[run.ps[run.i]],left=L.p.length-clean(L);let h;
- if(!s)h=`<p class="ask">${left?u("pl")+" "+left:u("pd")}</p><div class="act"><button id="pa" class="go">${u("fx")}</button><a class="b" href="#l${L.id}">${num(L)}</a></div>`;
+ if(!s)h=`<p class="ask">${left?u("pl")+" "+left:u("pd")}</p><div class="act"><button id="pa" class="go">${u(run.bad.length?"fx":"re")}</button><a class="b" href="#l${L.id}">${num(L)}</a></div>`;
  else{const w=s[run.w],st=run.st,o=st?w[1]?[4,5,6,7,-1]:[0,1,2,3,-1]:[0,1,2];
  h=bar(run.i,run.ps.length,u("pz"))+`<div class="sent">${s.map((x,i)=>{const d=i<run.w||st>1&&i==run.w;return`<span class="${d?"dn":""} ${i==run.w&&st<3?"cur":""}">${A(d?x[0]:key(x[0]))}<small>${x[5]?x[5][S.l]:""}${d?" · "+K[x[1]][S.l]:""}</small></span>`}).join("")}</div>`+
  (st<2?`<p class="ask">${u(st?"sg":"ty")}</p><div class="o">${o.map(i=>`<button data-p="${i}" ${run.no.includes(i)?'class="n" disabled':""}>${st?i<0?u("ns"):mix(SIGN[i][S.l]):K[i][S.l]}</button>`).join("")}</div><p class="er" aria-live="polite" style="margin-top:14px">${run.no.length?u("ta"):""}</p>`
