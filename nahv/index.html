@@ -287,7 +287,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="nx"){run.i++;run.pick=null;ord();draw();scrollTo(0,0);refocus("#qz button,#qz a")}
  else if(b.id=="again"){start(cur);draw();refocus("#qz button")}
  else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,ok:{},z:Date.now()};fill();save();menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{AU&&AU.pause();route()});
 // самопроверка данных
 for(const {id,q} of ALL)console.assert(Q(id).q==q&&q.length==6&&(Array.isArray(q[3])?q[3].length>1:K[q[3]]),"bad question",id,q);
 for(const l of LESSONS)for(const s of l.p||[])for(const w of s)console.assert(w.length==6&&K[w[1]]&&w[2].every(i=>w[1]<2&&i>>2==w[1]),"bad parse",w);
