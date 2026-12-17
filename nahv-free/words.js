@@ -12,4 +12,6 @@ const WORDS=[
 ["الضَّمَّةُ","Дамма","Damma","Огласовка «у» над буквой: بُ.","Harf ustidagi «u» harakati: بُ.","дамм","damma"],
 ["الْفَتْحَةُ","Фатха","Fatha","Огласовка «а», черта над буквой: بَ.","«a» harakati, harf ustidagi chiziq: بَ.","фатх","fatha"],
 ["السُّكُونُ","Сукун","Sukun","Знак, что у буквы нет гласного: بْ.","Harfda unli yo‘qligini bildiradigan belgi: بْ.","сукун","sukun"],
-["أَلْ","Алиф-лям","Alif-lom","Приставка «аль-»: делает исм определённым, известным.","«Al-» qo‘shimchasi: ismni aniq, ma’lum qiladi.","алиф-лям","alif-lom"]];
+["أَلْ","Артикль аль","Alif-lom","Приставка «артикль аль»: делает исм определённым, известным.","«Al-» qo‘shimchasi: ismni aniq, ma’lum qiladi.","артикль аль","alif-lom"],
+["اللَّامُ الْقَمَرِيَّةُ","Камария (лунная)","Qamariya (oy harflari)","Лям в «аль» читается ясно: الْقَمَرُ — аль-камар (луна). Так перед буквами: أ ب ج ح خ ع غ ف ق ك م ه و ي.","«Al» dagi lom aniq o‘qiladi: الْقَمَرُ — al-qamar (oy). Shu harflar oldida: أ ب ج ح خ ع غ ف ق ك م ه و ي.","(?:аль-)?камари","qamari"],
+["اللَّامُ الشَّمْسِيَّةُ","Шамсия (солнечная)","Shamsiya (quyosh harflari)","Лям в «аль» пишется, но не читается, а следующая буква удваивается: الشَّمْسُ — аш-шамс (солнце). Так перед буквами: ت ث د ذ ر ز س ش ص ض ط ظ ل ن.","«Al» dagi lom yoziladi, lekin o‘qilmaydi, keyingi harf ikkilanadi: الشَّمْسُ — ash-shams (quyosh). Shu harflar oldida: ت ث د ذ ر ز س ش ص ض ط ظ ل ن.","(?:аль-)?шамси","shamsi"]];

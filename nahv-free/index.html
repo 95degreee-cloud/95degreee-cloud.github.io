@@ -80,7 +80,8 @@ p:empty{display:none}.top .cr{font-size:15px;margin-bottom:6px;color:var(--gold)
 .sec{padding-block:14px}.r{grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:12px;padding:10px 14px;margin-bottom:8px;font-size:16px;line-height:1.35}.r>.a{order:0;border:0;border-left:1px solid var(--line);padding:0 0 0 10px;font-size:26px;line-height:1.6}
 .ask{font-size:20px;margin:14px 0 6px}.qa{font-size:44px;line-height:1.5;margin:0}.o{gap:8px;margin-top:10px}.o button{min-height:54px;padding:6px 14px}.sent{margin:10px 0 0}.row{padding:14px 0}.row strong{font-size:18px}.row .p small{white-space:nowrap}
 .wd{padding:12px 0}.wd strong{font-size:18px}}
-.lv{display:flex;gap:6px;margin-left:auto}.lv .f{margin-left:0}</style></head><body><div id="app"></div><div id="tabs" role="navigation" hidden></div><dialog id="dlg"></dialog>
+.lv{display:flex;gap:6px;margin-left:auto}.lv .f{margin-left:0}.qa:has(.qw){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px}.qw{font-size:21px;line-height:1.35}
+</style></head><body><div id="app"></div><div id="tabs" role="navigation" hidden></div><dialog id="dlg"></dialog>
 <script>const LESSONS=[]</script>
 <script src="config.js"></script><script src="words.js"></script>
 <script src="lessons/1.js"></script><script src="lessons/1-audio.js"></script>
@@ -147,7 +148,7 @@ const order=q=>{const o=opts(q).map((_,i)=>i);return Array.isArray(q[3])?shuf(o)
 const start=t=>{const a=ALL.filter(x=>x.t==t),bad=a.filter(x=>!S.ok[x.id]);run={list:bad.length?bad:a,i:0,pick:null};ord()};
 const ord=()=>{const x=run.list[run.i];if(x)run.o=order(x.q)};
 const flag=id=>`<div class="lv" role="group">${[["h","hd"],["e","ez"]].map(([k,n])=>`<button class="f" data-lv="${k}" data-id="${id}" aria-pressed="${!!(k=="h"?S.fl[id]:S.ez&&S.ez[id])}">${u(n)}</button>`).join("")}</div>`;
-const body=(q,o,cls)=>`<p class="ask">${mix(q[1+S.l])}</p>${q[0]?`<div class="qa">${A(q[0])}</div>${typeof TW!="undefined"&&TW[q[0]]?`<p><small>${TW[q[0]][S.l]}</small></p>`:""}`:""}<div class="o ${o.length%2==0&&o.every(i=>opts(q)[i][0].replace(/[ً-ْ*]/g,"").length<13)?"z2":""}">${o.map(i=>`<button data-o="${i}" ${cls(i)}>${mix(opts(q)[i][0])}</button>`).join("")}</div>`;
+const body=(q,o,cls)=>`<p class="ask">${mix(q[1+S.l])}</p>${q[0]?`<div class="qa">${A(q[0])}${typeof TW!="undefined"&&TW[q[0]]?`<span class="qw">${TW[q[0]][S.l]}</span>`:""}</div>`:""}<div class="o ${o.length%2==0&&o.every(i=>opts(q)[i][0].replace(/[ً-ْ*]/g,"").length<13)?"z2":""}">${o.map(i=>`<button data-o="${i}" ${cls(i)}>${mix(opts(q)[i][0])}</button>`).join("")}</div>`;
 const item=(x,extra)=>`<div class="it"><small>${num(x.t.L)}. ${x.t.n[S.l]}</small><p class="ask">${mix(x.q[1+S.l])}</p>${x.q[0]?`<div class="qa">${A(x.q[0])}</div>`:""}${extra}<p><strong>${u("right")}</strong> ${mix(opts(x.q).find(o=>o[1])[0])}. ${tx(x.q[4+S.l])}</p>`;
 const live=()=>{const t=S.ts[L.id];return t&&t.a.length<t.q.length&&t.q.every(([id])=>Q(id))};
 const lamp=(xs,k)=>{const b=xs.length,a=xs.filter(x=>S.ok[x.id]).length;return`<div class="lamp" role="img" aria-label="${u(k)}: ${pc(a,b)}%">${ring(Math.floor(a/b*8),pc(a,b)+"%")}<strong>${u(k)}</strong><br><small>${a} ${u("of")} ${b}</small></div>`};
@@ -286,7 +287,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="nx"){run.i++;run.pick=null;ord();draw();scrollTo(0,0);refocus("#qz button,#qz a")}
  else if(b.id=="again"){start(cur);draw();refocus("#qz button")}
  else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,ok:{},z:Date.now()};fill();save();menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{AU&&AU.pause();route()});
 // самопроверка данных
 for(const {id,q} of ALL)console.assert(Q(id).q==q&&q.length==6&&(Array.isArray(q[3])?q[3].length>1:K[q[3]]),"bad question",id,q);
 for(const l of LESSONS)for(const s of l.p||[])for(const w of s)console.assert(w.length==6&&K[w[1]]&&w[2].every(i=>w[1]<2&&i>>2==w[1]),"bad parse",w);
