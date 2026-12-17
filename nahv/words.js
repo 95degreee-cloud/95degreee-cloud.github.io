@@ -2,7 +2,7 @@
 // Длинные названия ставить раньше коротких: «харф джарр» перед «харф».
 const WORDS=[
 ["حَرْفُ الْجَرِّ","Харф джарр","Jar harfi","Харф, после которого исм получает касру: مِنْ، إِلَى، عَلَى، فِي، بِ.","Undan keyin ism kasra oladigan harf: مِنْ، إِلَى، عَلَى، فِي، بِ.","харф[а-я]* джарр","jar harf"],
-["النَّحْوُ","Нахв","Nahv","Наука об окончании слова в предложении и его причине.","Gapdagi so‘z oxiri va uning sababi haqidagi ilm.","нахв","nahv"],
+["النَّحْوُ","Нахву","Nahv","Наука об окончании слова в предложении и его причине.","Gapdagi so‘z oxiri va uning sababi haqidagi ilm.","нахв","nahv"],
 ["الصَّرْفُ","Сарф","Sarf","Наука о форме самого слова: как из одного корня получаются разные слова.","So‘zning o‘z shakli haqidagi ilm: bir o‘zakdan turli so‘zlar qanday yasaladi.","сарф","sarf"],
 ["الِاسْمُ","Исм","Ism","Слово, которое понятно само и не указывает на время.","O‘zi tushunarli va zamonni bildirmaydigan so‘z.","исм","ism"],
 ["الْفِعْلُ","Фи’ль","Fe’l","Слово, которое понятно само и указывает на время.","O‘zi tushunarli va zamonni bildiradigan so‘z.","фи’л","fe’l"],
