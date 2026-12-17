@@ -197,9 +197,11 @@ const clean=l=>(l.p||[]).filter((_,i)=>S.p[l.id+"p"+i]).length;
 const lab=id=>{if(id=="fb")return u("gf");const tp=T.find(t=>t.id==id);if(tp)return tp.n[S.l];const p=id.match(/^(\d+)p(\d+)w(\d+)$/);if(p){const w=LESSONS.find(l=>l.id==p[1]).p[p[2]][p[3]];return`${u("pz")}: ${A(key(w[0]))}`}const x=Q(id);return x?mix(x.q[1+S.l]):esc(id)};
 // разбор: run = {ps: номера предложений, i, w: слово, st: 0 вид / 1 признак / 2 пояснение / 3 конец, no: неверные, er: были ошибки}
 const pstart=ps=>{const a=L.p.map((_,i)=>i),b=a.filter(i=>!S.p[L.id+"p"+i]);run={ps:ps||(b.length?b:a),i:0,bad:[]};pnext()},pnext=()=>Object.assign(run,{w:0,st:0,no:[],er:0});
+// из верных признаков показываем только один, случайный; остальные варианты неверные
+const signs=w=>{const k=`${run.ps[run.i]}.${run.w}`;if(run.k!=k){const g=w[1]?[4,5,6,7]:[0,1,2,3],any=a=>a.map(i=>[Math.random(),i]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),no=a=>any(a.filter(i=>!w[2].includes(i))),ok=any(w[2])[0];run.k=k;run.o=ok==null?[...g,-1]:[...any([ok,...[...no(g),...no(SIGN.map((_,i)=>i).filter(i=>!g.includes(i)))].slice(0,3)]),-1]}return run.o};
 function pars(){const s=L.p[run.ps[run.i]],left=L.p.length-clean(L);let h;
  if(!s)h=`<p class="ask">${left?u("pl")+" "+left:u("pd")}</p><div class="act dock"><button id="pa" class="go">${u(run.bad.length?"fx":"re")}</button><a class="b" href="#l${L.id}">${num(L)}</a></div>`;
- else{const w=s[run.w],st=run.st,o=st?w[1]?[4,5,6,7,-1]:[0,1,2,3,-1]:[0,1,2];
+ else{const w=s[run.w],st=run.st,o=st==1?signs(w):[0,1,2];
  h=bar(run.i,run.ps.length,u("pz"))+`<div class="sent">${s.map((x,i)=>{const d=i<run.w||st>1&&i==run.w;return`<span class="${d?"dn":""} ${i==run.w&&st<3?"cur":""}">${A(d?x[0]:key(x[0]))}<small>${x[5]?x[5][S.l]:""}${d?" · "+K[x[1]][S.l]:""}</small></span>`}).join("")}</div>`+
  (st<2?`<p class="ask">${u(st?"sg":"ty")}</p><div class="o ${st?"z2":""}">${o.map(i=>`<button data-p="${i}" ${run.no.includes(i)?'class="n" disabled':""}>${st?i<0?u("ns"):mix(SIGN[i][S.l]):K[i][S.l]}</button>`).join("")}</div><p class="er" aria-live="polite" style="margin-top:14px">${run.no.length?u("ta"):""}</p>${hint([0,1].map(k=>`<p>${K[k][S.l]}: ${SIGN.slice(k*4,k*4+4).map(x=>mix(x[S.l])).join(", ")}.</p>`).join("")+`<p>${K[2][S.l]}: ${u("ns")}.</p>`)}`
  :st==2?`<div class="fb dock y"><div aria-live="polite"><strong>${K[w[1]][S.l]}.</strong> ${tx(w[3+S.l])}</div><div class="act"><button id="pn" class="go">${u("nx")}</button></div></div>${rep(`${L.id}p${run.ps[run.i]}w${run.w}`)}`
